@@ -5,6 +5,8 @@ description: Diagnoses Windows blue screens (BSOD) on a live machine end to end.
 
 # Windows 蓝屏诊断与修复（BSOD forensics）
 
+> 上游仓库：https://github.com/pengchengwanli2024/windows-bsod-forensics
+
 把"蓝屏"当成一次可复现的故障来查：**先取证，再定位，只改根因，最后用证据验证**。
 最忌讳的做法是看到 0x 代码就换驱动、加内存条、重装系统。
 
