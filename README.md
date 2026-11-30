@@ -1,5 +1,8 @@
 # windows-bsod-forensics
 
+[![validate](https://github.com/pengchengwanli2024/windows-bsod-forensics/actions/workflows/validate.yml/badge.svg)](https://github.com/pengchengwanli2024/windows-bsod-forensics/actions/workflows/validate.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 > 把"蓝屏"当成一次可复现的故障来查：**先取证，再定位，只改根因，最后用证据验证**。
 
 一个给 AI Agent（Codex / Claude Code / DSH 等）使用的 **Agent Skill**，同时也可以当作纯 PowerShell 工具集直接运行。
