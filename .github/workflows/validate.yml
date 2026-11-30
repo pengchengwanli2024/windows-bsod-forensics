@@ -1,0 +1,36 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  parse:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse all PowerShell scripts
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem scripts/*.ps1 | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors -and $errors.Count -gt 0) {
+              $bad = 1
+              foreach ($e in $errors) { Write-Host ("::error file=" + $_.Name + "::" + $e.Message) }
+            } else {
+              Write-Host ("ok  " + $_.Name)
+            }
+          }
+          if ($bad -eq 1) { exit 1 }
+
+      - name: Check SKILL.md frontmatter
+        shell: pwsh
+        run: |
+          $head = Get-Content SKILL.md -TotalCount 5
+          if ($head[0] -ne '---') { throw 'SKILL.md must start with YAML frontmatter' }
+          if (-not ($head -match '^name: ')) { throw 'SKILL.md frontmatter missing name' }
+          if (-not ($head -match '^description: ')) { throw 'SKILL.md frontmatter missing description' }
+          Write-Host 'frontmatter ok'

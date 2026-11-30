@@ -1,0 +1,13 @@
+# runtime artifacts produced by the scripts
+BSOD-analysis/
+BSOD_*.txt
+raw_*.log
+*.log
+*.dmp
+symbols/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
